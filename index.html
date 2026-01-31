@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Georgia', serif;
+            background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+            color: #5c2c2c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-top: 20px;
+            color: #d6336c;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Mobile-friendly Photo Frame */
+        .photo-container {
+            margin: 20px auto;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: rotate(-2deg);
+            width: 90%; /* Fits width of phone */
+            max-width: 350px;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            display: block;
+        }
+
+        /* Mobile Audio Player */
+        .music-player {
+            width: 90%;
+            max-width: 350px;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 15px;
+            border-radius: 20px;
+        }
+
+        audio {
+            width: 100%;
+            height: 40px;
+        }
+
+        /* Big Touchable Button */
+        .love-button {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 15px 40px; /* Large touch area */
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            margin-top: 10px;
+            margin-bottom: 50px;
+            -webkit-tap-highlight-color: transparent; /* Removes blue highlight on tap */
+        }
+
+        /* The Message */
+        #hidden-message {
+            display: none;
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            width: 85%;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            color: #ff4757;
+            font-size: 20px;
+            animation: float 4s linear infinite;
+            z-index: -1;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-10px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>I Love You!</h1>
+
+    <div class="photo-container">
+        <img src="photo1.jpg.jpeg" alt="Us">
+        <p style="font-size: 0.9rem; color: #777; margin-top: 10px;">My favorite view ❤️</p>
+    </div>
+
+    <div class="music-player">
+        <p style="margin-top: 0;">Our Song</p>
+        <audio controls>
+            <source src="s.mpeg" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <button class="love-button" onclick="revealMessage()">Tap for Surprise</button>
+
+    <div id="hidden-message">
+        To the one who holds my heart,<br><br>
+        Distance or device doesn't matter, my love for you is constant. 
+        I made this so you can carry a little piece of my love in your pocket.
+        <br><br>
+        <strong>I Love You!</strong>
+    </div>
+
+    <script>
+        function revealMessage() {
+            document.getElementById('hidden-message').style.display = 'block';
+            document.querySelector('.love-button').style.display = 'none';
+        }
+
+        // Heart animation logic
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 400);
+    </script>
+</body>
+</html>
